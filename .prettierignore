@@ -1,0 +1,11 @@
+dist
+.next
+next-env.d.ts
+node_modules
+*.js
+*.ts
+*.tsx
+*.css
+*.jsx
+*.json
+.github/PULL_REQUEST_TEMPLATE.md
