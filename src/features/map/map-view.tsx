@@ -1,29 +1,45 @@
 "use client";
 
-import { HouseIcon } from "lucide-react";
+import type { Property } from "@/db/schema";
+import { cn } from "@/lib/utils";
 import { Marker, Map as PigeonMap, ZoomControl } from "pigeon-maps";
-import type { Point } from "pigeon-maps";
 import { useState } from "react";
-import { seattleHouses } from "./coords";
+import { MarkerContent } from "./marker";
 
-export function MapView() {
-  const [selected, setSelected] = useState<Point | undefined>();
+type Props = {
+  properties: Property[];
+};
+
+export function MapView(props: Props) {
+  const { properties } = props;
+  const [selected, setSelected] = useState<Property | undefined>();
+
+  function handleMarkerClick(property: Property) {
+    if (selected?.id === property.id) {
+      setSelected(undefined);
+    } else {
+      setSelected(property);
+    }
+  }
 
   return (
     <PigeonMap defaultCenter={[47.6062, -122.3321]} defaultZoom={12}>
-      {seattleHouses.map((house) => (
-        <Marker
-          key={house.toString()}
-          anchor={house}
-          height={30}
-          width={30}
-          onClick={() => console.log("clicked")}
-        >
-          <div className="pointer-events-auto size-full rounded-md bg-white p-1 transition-transform duration-100 hover:scale-135">
-            <HouseIcon className="text-green-500" />
-          </div>
-        </Marker>
-      ))}
+      {properties.map((spot) => {
+        const thatsUs = spot.id === selected?.id;
+
+        return (
+          <Marker
+            key={spot.id}
+            anchor={[spot.latitude, spot.longitude]}
+            height={30}
+            width={30}
+            onClick={handleMarkerClick.bind(null, spot)}
+            className={cn(thatsUs && "z-10")}
+          >
+            <MarkerContent clicked={thatsUs} property={spot} />
+          </Marker>
+        );
+      })}
       <ZoomControl />
     </PigeonMap>
   );

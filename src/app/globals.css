@@ -128,3 +128,17 @@
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes scale-in {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@utility scale-in {
+  transform-origin: top left;
+  animation: scale-in 0.2s ease-out forwards;
+}
