@@ -130,15 +130,18 @@
 }
 
 @keyframes scale-in {
-  from {
+  0% {
     transform: scale(0);
   }
-  to {
+  88% {
+    transform: scale(0);
+  }
+  100% {
     transform: scale(1);
   }
 }
 
 @utility scale-in {
   transform-origin: top left;
-  animation: scale-in 0.2s ease-out forwards;
+  animation: scale-in 0.7s ease-out forwards;
 }

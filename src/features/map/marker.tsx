@@ -6,6 +6,7 @@ import { HouseIcon, StarIcon } from "lucide-react";
 type ContentProps = {
   clicked: boolean;
   property: Property;
+  hovered: boolean;
 };
 
 const colorMap = {
@@ -17,7 +18,8 @@ const colorMap = {
 } as const;
 
 export function MarkerContent(props: ContentProps) {
-  const { clicked, property } = props;
+  const { clicked, property, hovered } = props;
+  const { name, rating, address } = property;
 
   const color = colorMap[property.rating as keyof typeof colorMap];
 
@@ -26,7 +28,7 @@ export function MarkerContent(props: ContentProps) {
       <div
         className={cn(
           "pointer-events-auto size-full rounded-md bg-white p-1",
-          !clicked
+          !hovered
             ? "transition-transform duration-100 hover:scale-135"
             : "scale-135",
         )}
@@ -34,14 +36,14 @@ export function MarkerContent(props: ContentProps) {
         <HouseIcon className={color} />
       </div>
 
-      {clicked && (
+      {hovered && (
         <Card className="-z-10 absolute top-4 left-4 w-64 scale-in">
           <CardHeader>
-            <CardTitle className="text-sm">{property.name}</CardTitle>
+            <CardTitle className="text-sm">{name}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-2 text-sm">
-            <Stars rating={property.rating} />
-            <span className="text-right font-medium">{property.address}</span>
+            <Stars rating={rating} />
+            <span className="text-right font-medium">{address}</span>
           </CardContent>
         </Card>
       )}
