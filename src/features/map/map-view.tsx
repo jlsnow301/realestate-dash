@@ -4,61 +4,81 @@ import type { Property } from "@/db/schema";
 import { cn } from "@/lib/utils";
 import { Marker, Map as PigeonMap, ZoomControl } from "pigeon-maps";
 import { useState } from "react";
-import { MarkerContent } from "./marker";
-import { MarkerDialog } from "./marker-dialog";
+import { defaultZoom, seattleCenter, selectedZoom } from "./constants";
+import { MarkerContent } from "./marker-content";
+import { PropertySheet } from "./property-sheet";
 
 type Props = {
   properties: Property[];
 };
 
-type MarkerId = Property["id"] | undefined;
-
 export function MapView(props: Props) {
   const { properties } = props;
 
   const [selected, setSelected] = useState<Property | undefined>();
-  const [hovering, setHovering] = useState<MarkerId>();
+  const [hovering, setHovering] = useState<Property["id"] | undefined>();
+
+  function clearSelection() {
+    // Hack.
+    // Prevents wonky zoom outs and reselecting
+    const timer = setTimeout(() => {
+      setSelected(undefined);
+    }, 100);
+    return () => clearTimeout(timer);
+  }
 
   function handleMarkerClick(property: Property) {
-    if (selected?.id === property.id) {
-      setSelected(undefined);
+    if (property.id === selected?.id) {
+      clearSelection();
     } else {
       setSelected(property);
     }
   }
 
   return (
-    <PigeonMap defaultCenter={[47.6062, -122.3321]} defaultZoom={12}>
-      {properties.map((spot) => {
-        const thatsUs = spot.id === selected?.id;
-        const showTooltip = spot.id === hovering;
-
-        return (
-          <Marker
-            key={spot.id}
-            anchor={[spot.latitude, spot.longitude]}
-            height={30}
-            width={30}
-            onClick={handleMarkerClick.bind(null, spot)}
-            onMouseOver={() => setHovering(spot.id)}
-            onMouseOut={() => setHovering(undefined)}
-            className={cn(showTooltip && "z-10")}
-          >
-            <MarkerContent
-              clicked={thatsUs}
-              property={spot}
-              hovered={showTooltip}
-            />
-          </Marker>
-        );
-      })}
-      <ZoomControl />
-      {selected && (
-        <MarkerDialog
-          property={selected}
-          onClose={() => setSelected(undefined)}
-        />
+    <div
+      className={cn(
+        "size-full transition-[width] duration-470",
+        selected && "w-[calc(100%-24rem)]",
       )}
-    </PigeonMap>
+    >
+      <PigeonMap
+        center={
+          selected ? [selected.latitude, selected.longitude] : seattleCenter
+        }
+        zoom={selected ? selectedZoom : defaultZoom}
+        minZoom={defaultZoom}
+      >
+        {properties.map((spot) => {
+          const thatsUs = spot.id === selected?.id;
+          const showTooltip = !thatsUs && spot.id === hovering;
+
+          return (
+            <Marker
+              key={spot.id}
+              anchor={[spot.latitude, spot.longitude]}
+              height={30}
+              width={30}
+              onClick={handleMarkerClick.bind(null, spot)}
+              onMouseOver={setHovering.bind(null, spot.id)}
+              onMouseOut={setHovering.bind(null, undefined)}
+              className={cn(showTooltip && "z-10", thatsUs && "z-[51]")}
+            >
+              <MarkerContent
+                clicked={thatsUs}
+                property={spot}
+                hovered={showTooltip}
+              />
+            </Marker>
+          );
+        })}
+        <ZoomControl />
+        <PropertySheet
+          property={selected}
+          open={!!selected}
+          onClose={clearSelection}
+        />
+      </PigeonMap>
+    </div>
   );
 }

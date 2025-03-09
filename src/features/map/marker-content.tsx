@@ -31,6 +31,7 @@ export function MarkerContent(props: ContentProps) {
           !hovered
             ? "transition-transform duration-100 hover:scale-135"
             : "scale-135",
+          clicked && "scale-150",
         )}
       >
         <HouseIcon className={color} />
