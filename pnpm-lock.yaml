@@ -47,6 +47,9 @@ importers:
       pg:
         specifier: ^8.13.3
         version: 8.13.3
+      pigeon-maps:
+        specifier: ^0.22.1
+        version: 0.22.1(react@19.0.0)
       react:
         specifier: ^19.0.0
         version: 19.0.0
@@ -3211,6 +3214,11 @@ packages:
   picomatch@2.3.1:
     resolution: {integrity: sha512-JU3teHTNjmE2VCGFzuY8EXzCDVwEqB2a8fsIvwaStHhAWJEeVd1o1QD80CU6+ZdEXXSLbSsuLwJjkCBWqRQUVA==}
     engines: {node: '>=8.6'}
+
+  pigeon-maps@0.22.1:
+    resolution: {integrity: sha512-mVWxgpIyhAekITeJvDGlFAo/Ytm6Fg7prpDiAuQ0Z6cJ/LwpnS8F0sF+0TDqyJu7C/DDHupkstFTNoIRqhdP5A==}
+    peerDependencies:
+      react: '*'
 
   pkg-dir@4.2.0:
     resolution: {integrity: sha512-HRDzbaKjC+AOWVXxAU/x54COGeIv9eb+6CkDSQoNTt4XyWoIJvuPsXizxu/Fr23EiekbtZwmh1IcIG/l/a10GQ==}
@@ -7140,6 +7148,10 @@ snapshots:
   picocolors@1.1.1: {}
 
   picomatch@2.3.1: {}
+
+  pigeon-maps@0.22.1(react@19.0.0):
+    dependencies:
+      react: 19.0.0
 
   pkg-dir@4.2.0:
     dependencies:

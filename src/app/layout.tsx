@@ -25,7 +25,7 @@ export default function RootLayout(props: PropsWithChildren) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} h-svh antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} flex size-full overflow-hidden antialiased`}
       >
         <Providers>{children}</Providers>
       </body>
