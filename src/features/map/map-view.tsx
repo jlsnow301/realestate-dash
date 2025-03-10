@@ -17,7 +17,7 @@ export function MapView(props: Props) {
 
   const [selected, setSelected] = useState<Property | undefined>();
   const [hovering, setHovering] = useState<Property["id"] | undefined>();
-
+  const [center, setCenter] = useState<Number[]>(seattleCenter)
   function clearSelection() {
     // Hack.
     // Prevents wonky zoom outs and reselecting
@@ -35,6 +35,9 @@ export function MapView(props: Props) {
     }
   }
 
+  function resetToCenter(){
+    setCenter(seattleCenter)
+  }
   return (
     <div
       className={cn(
@@ -43,12 +46,19 @@ export function MapView(props: Props) {
       )}
     >
       <PigeonMap
+        defaultCenter={center}
         center={
-          selected ? [selected.latitude, selected.longitude] : seattleCenter
+          selected ? [selected.latitude, selected.longitude] : center
         }
         zoom={selected ? selectedZoom : defaultZoom}
         minZoom={defaultZoom}
+        onBoundsChanged={({center, zoom}) => {
+          setCenter(center)
+        }}
       >
+        <div className="flex justify-center">
+          <button className="bg-red-50 p-3 cursor-pointer rounded-2xl font-bold" onClick={resetToCenter}>Home</button>
+        </div>
         {properties.map((spot) => {
           const thatsUs = spot.id === selected?.id;
           const showTooltip = !thatsUs && spot.id === hovering;
