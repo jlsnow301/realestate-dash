@@ -1,18 +1,18 @@
 {
-	"files.eol": "\n",
-	"files.insertFinalNewline": true,
-	"files.trimTrailingWhitespace": true,
-	"git.branchProtection": ["main"],
-	"editor.codeActionsOnSave": {
-		"source.organizeImports.biome": "explicit",
-		"quickfix.biome": "explicit"
-	},
-	"editor.rulers": [80],
-	"editor.formatOnSave": true,
-	"[javascript][typescript][javascriptreact][typescriptreact][css][json][jsonc]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[yaml][markdown][html][scss]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
-	}
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "git.branchProtection": ["main"],
+  "editor.codeActionsOnSave": {
+    "source.organizeImports.biome": "explicit",
+    "quickfix.biome": "explicit"
+  },
+  "editor.rulers": [80],
+  "editor.formatOnSave": true,
+  "[javascript][typescript][javascriptreact][typescriptreact][css][json][jsonc]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[yaml][markdown][html][scss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
 }
