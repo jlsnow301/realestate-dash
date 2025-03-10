@@ -1,7 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Property } from "@/db/schema";
 import { cn } from "@/lib/utils";
-import { HouseIcon, StarIcon } from "lucide-react";
+import { HouseIcon } from "lucide-react";
+import { Rating } from "./rating";
 
 type ContentProps = {
   clicked: boolean;
@@ -43,27 +44,11 @@ export function MarkerContent(props: ContentProps) {
             <CardTitle className="text-sm">{name}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-2 text-sm">
-            <Stars rating={rating} />
+            <Rating rating={rating} />
             <span className="text-right font-medium">{address}</span>
           </CardContent>
         </Card>
       )}
-    </div>
-  );
-}
-
-type StarProps = {
-  rating: number;
-};
-
-function Stars(props: StarProps) {
-  const { rating } = props;
-
-  return (
-    <div className="flex items-center justify-end gap-1">
-      {Array.from({ length: rating }).map((_, index) => (
-        <StarIcon key={index} className="h-4 w-4 text-yellow-500" />
-      ))}
     </div>
   );
 }
