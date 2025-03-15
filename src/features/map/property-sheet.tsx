@@ -30,7 +30,7 @@ export function PropertySheet(props: Props) {
           <SheetDescription>{address}</SheetDescription>
         </SheetHeader>
         <div className="flex flex-col items-end gap-2 px-4">
-          <Rating rating={rating} size="lg" />
+          <Rating rating={rating ?? 0} size="lg" />
 
           <PlaceholderImage randomNum={1} />
 
