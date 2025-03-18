@@ -86,7 +86,7 @@ export function MapView(props: Props) {
       </PigeonMap>
       <button
         type="button"
-        className="cursor-pointer rounded-sm bg-black text-white p-3 font-bold absolute top-4 right-4"
+        className="absolute top-4 right-4 cursor-pointer rounded-sm bg-black p-3 font-bold text-white"
         onClick={resetToCenter}
       >
         Home
