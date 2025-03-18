@@ -85,7 +85,7 @@ export function MapView(props: Props) {
           onClose={clearSelection}
         />
       </PigeonMap>
-	  <button
+      <button
         type="button"
         className="cursor-pointer rounded-sm bg-black text-white p-3 font-bold absolute top-4 right-4"
         onClick={resetToCenter}
