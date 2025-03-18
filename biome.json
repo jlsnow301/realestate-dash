@@ -8,7 +8,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "ignore": ["node_modules", "dist"]
+    "ignore": ["node_modules", "dist", "src/components/ui"]
   },
   "formatter": {
     "enabled": true,
@@ -19,7 +19,6 @@
     "enabled": true
   },
   "linter": {
-    "ignore": ["src/components/ui"],
     "enabled": true,
     "rules": {
       "recommended": true,
