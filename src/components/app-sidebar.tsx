@@ -8,7 +8,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { type LucideIcon, MapIcon } from "lucide-react";
+import { FilesIcon, type LucideIcon, MapIcon } from "lucide-react";
 import Link from "next/link";
 
 type Item = {
@@ -22,6 +22,11 @@ const items: readonly Item[] = [
     title: "Map",
     icon: MapIcon,
     url: "/map",
+  },
+  {
+    title: "Assets",
+    icon: FilesIcon,
+    url: "/assets",
   },
 ] as const;
 

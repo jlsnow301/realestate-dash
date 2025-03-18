@@ -8,7 +8,7 @@ export default function Layout(props: PropsWithChildren) {
   return (
     <SidebarProvider defaultOpen>
       <AppSidebar />
-      <main className="size-full">{children}</main>
+      <main className="flex flex-1 overflow-hidden">{children}</main>
     </SidebarProvider>
   );
 }

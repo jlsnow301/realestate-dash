@@ -44,7 +44,7 @@ export function MarkerContent(props: ContentProps) {
             <CardTitle className="text-sm">{name}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-2 text-sm">
-            <Rating rating={rating} />
+            <Rating rating={rating ?? 0} />
             <span className="text-right font-medium">{address}</span>
           </CardContent>
         </Card>

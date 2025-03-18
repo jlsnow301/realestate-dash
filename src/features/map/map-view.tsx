@@ -17,7 +17,9 @@ export function MapView(props: Props) {
 
   const [selected, setSelected] = useState<Property | undefined>();
   const [hovering, setHovering] = useState<Property["id"] | undefined>();
+
   const [center, setCenter] = useState<[number, number]>(seattleCenter);
+
   function clearSelection() {
     // Hack.
     // Prevents wonky zoom outs and reselecting
@@ -47,10 +49,10 @@ export function MapView(props: Props) {
       )}
     >
       <PigeonMap
-        center={selected ? [selected.latitude, selected.longitude] : center}
+        center={selected ? selected.coordinates : center}
         zoom={selected ? selectedZoom : defaultZoom}
         minZoom={defaultZoom}
-        onBoundsChanged={({ center, zoom }) => {
+        onBoundsChanged={({ center }) => {
           setCenter(center);
         }}
       >
@@ -61,7 +63,7 @@ export function MapView(props: Props) {
           return (
             <Marker
               key={spot.id}
-              anchor={[spot.latitude, spot.longitude]}
+              anchor={spot.coordinates}
               height={30}
               width={30}
               onClick={handleMarkerClick.bind(null, spot)}
