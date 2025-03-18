@@ -7,7 +7,6 @@ import { useState } from "react";
 import { defaultZoom, seattleCenter, selectedZoom } from "./constants";
 import { MarkerContent } from "./marker-content";
 import { PropertySheet } from "./property-sheet";
-import { HousePlus } from "lucide-react";
 
 type Props = {
   properties: Property[];
