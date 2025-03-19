@@ -11,5 +11,5 @@ export default async function InspectAssetPage(props: RouteParams<Props>) {
     throw new Error("Property ID is required");
   }
 
-  return <div>InspectAssetPage</div>;
+  return <div className="flex flex-1 p-4">InspectAssetPage</div>;
 }
