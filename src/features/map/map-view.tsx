@@ -2,12 +2,12 @@
 
 import type { Property } from "@/db/schema";
 import { cn } from "@/lib/utils";
-import { LocateIcon } from "lucide-react";
 import { Marker, Map as PigeonMap, ZoomControl } from "pigeon-maps";
 import { useState } from "react";
-import { defaultZoom, seattleCenter, selectedZoom } from "./constants";
+import { cityZoom, seattleCenter, selectedZoom } from "./constants";
 import { MarkerContent } from "./marker-content";
 import { PropertySheet } from "./property-sheet";
+import { ResetButton } from "./reset-button";
 
 type Props = {
   properties: Property[];
@@ -52,8 +52,8 @@ export function MapView(props: Props) {
       >
         <PigeonMap
           center={selected ? selected.coordinates : center}
-          zoom={selected ? selectedZoom : defaultZoom}
-          minZoom={defaultZoom}
+          zoom={selected ? selectedZoom : cityZoom}
+          minZoom={cityZoom}
           onBoundsChanged={({ center }) => {
             setCenter(center);
           }}
@@ -88,13 +88,7 @@ export function MapView(props: Props) {
             onClose={clearSelection}
           />
         </PigeonMap>
-        <button
-          type="button"
-          className="absolute top-[4.4rem] left-2.5 cursor-pointer rounded-xs bg-gray-100 p-1.5 font-bold shadow-md outline-none"
-          onClick={resetToCenter}
-        >
-          <LocateIcon className="size-4 text-muted" />
-        </button>
+        <ResetButton resetToCenter={resetToCenter} />
       </div>
     </div>
   );
