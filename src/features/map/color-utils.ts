@@ -1,5 +1,9 @@
-import { stateScores, washingtonCountyScores } from "./dummy";
-import { type Feature, isCounty, isState } from "./types";
+import {
+  stateScores,
+  washingtonCityScores,
+  washingtonCountyScores,
+} from "./data/dummy";
+import { type Feature, isCity, isCounty, isState } from "./types";
 
 type StyleOptions = {
   fill: string;
@@ -28,6 +32,8 @@ export function styleGeoJSON(feature: Feature): StyleOptions {
     score = stateScores[feature.properties.NAME];
   } else if (isCounty(feature)) {
     score = washingtonCountyScores[feature.properties.JURISDICT_LABEL_NM];
+  } else if (isCity(feature)) {
+    score = washingtonCityScores[feature.properties.CITY_DISSOLVE];
   }
 
   const baseColor = colorScale[score] ?? colorScale[0];

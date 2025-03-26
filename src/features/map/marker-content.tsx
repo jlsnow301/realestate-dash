@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Property } from "@/db/schema";
 import { cn } from "@/lib/utils";
 import { HouseIcon } from "lucide-react";
-import { Rating } from "./rating";
+import { Rating } from "./components/rating";
 
 type ContentProps = {
   clicked: boolean;

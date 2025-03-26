@@ -1,10 +1,4 @@
-import { seattleHouses } from "./dummy";
-
-// export async function getProperties() {
-//   const properties = await db.query.properties.findMany();
-
-//   return properties;
-// }
+import { seattleHouses } from "./data/dummy";
 
 export async function getProperties() {
   return seattleHouses;
